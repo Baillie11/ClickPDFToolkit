@@ -85,6 +85,7 @@ header p {
 /* Main Content */
 main {
     flex: 1;
+    width: 100%;
     padding: 40px 0;
 }
 
@@ -105,16 +106,17 @@ main {
 
 .tools {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
 }
 
 .tool-card {
     display: flex;
     flex-direction: column;
+    min-height: 248px;
     background: white;
     border-radius: var(--border-radius);
-    padding: 24px;
+    padding: 24px 16px;
     text-align: center;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -729,9 +731,9 @@ footer .copyright a:hover {
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
     .tools {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -761,11 +763,12 @@ footer .copyright a:hover {
     }
     
     .tools {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
     
     .tool-card {
+        min-height: 192px;
         padding: 16px 12px;
     }
     
@@ -843,11 +846,11 @@ footer .copyright a:hover {
     }
     
     .tools {
-        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
     
     .tool-card {
+        min-height: 152px;
         padding: 12px 8px;
     }
     
