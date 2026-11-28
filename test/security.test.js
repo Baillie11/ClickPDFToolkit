@@ -242,10 +242,42 @@ test('malformed documents, fields and signatures are rejected without retained u
 test('all placeholders return 501 without persisting uploaded documents', async t => {
     const f = await fixture(t);
     const { pdf } = await inputs();
-    for (const route of ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'html-to-pdf', 'unlock', 'protect', 'ocr', 'extract-text']) {
+    for (const route of ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'html-to-pdf']) {
         assert.equal((await f.post('/api/' + route, {}, [['pdf', pdf, 'sample.pdf', 'application/pdf']])).response.status, 501);
     }
     await f.uploadsEmpty();
+});
+
+test('security and text routes require one PDF and reject invalid passwords before processing', async t => {
+    const f = await fixture(t);
+    for (const route of ['protect', 'unlock', 'ocr', 'extract-text']) {
+        assert.equal((await f.post('/api/' + route, {}, [])).response.status, 400);
+    }
+    const { pdf } = await inputs();
+    const upload = [['pdf', pdf, 'sample.pdf', 'application/pdf']];
+    assert.equal((await f.post('/api/protect', { password: 'é'.repeat(64) }, upload)).response.status, 400);
+    assert.equal((await f.post('/api/unlock', { password: 'abc\n--decrypt' }, upload)).response.status, 400);
+    await f.uploadsEmpty();
+});
+
+test('browser PDF processing assets remain under the mount and only WebAssembly workers get the extra CSP permission', async t => {
+    const f = await fixture(t, { basePath: '/ClickPDF' });
+    const assets = [
+        ['', false],
+        ['js/security-text.js', false],
+        ['js/pdf-password-worker.js', true],
+        ['vendor/qpdf/qpdf.wasm', false],
+        ['vendor/tesseract/worker.min.js', true],
+        ['vendor/tesseract/eng.traineddata.gz', false]
+    ];
+    for (const [asset, allowsWasm] of assets) {
+        const response = await fetch(`${f.url}/ClickPDF/${asset}`, { method: 'HEAD' });
+        assert.equal(response.status, 200, asset);
+        const policy = response.headers.get('content-security-policy');
+        assert.equal(policy.includes("'wasm-unsafe-eval'"), allowsWasm, asset);
+        assert.ok(!policy.includes("'unsafe-eval'"), asset);
+        if (asset.endsWith('.wasm')) assert.equal(response.headers.get('content-type'), 'application/wasm');
+    }
 });
 
 test('host, origin, fetch metadata and security headers protect local browser access', async t => {

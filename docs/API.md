@@ -197,6 +197,29 @@ curl -c clickpdf-cookies.tmp -b clickpdf-cookies.tmp -F "pdf=@document.pdf" -F "
 
 This embeds an image; it does not create a cryptographic digital signature. A transparent PNG is useful for uploaded signatures. The drawing canvas currently has a white background.
 
+## Password protection and text extraction
+
+The website's Security & Text tools run on the device. These optional
+server-side endpoints require the native dependencies in the
+[deployment guide](DEPLOYMENT.md#runtime-and-storage).
+
+All four endpoints accept multipart form data with one `pdf` file and an optional
+`outputFilename`.
+
+| Endpoint | Input and output |
+| --- | --- |
+| `POST /api/protect` | Unencrypted PDF and required `password` (up to 127 UTF-8 bytes). Returns an AES-256 encrypted PDF. |
+| `POST /api/unlock` | Encrypted PDF and its `password`. Omit the password for a PDF that opens without one. Returns an unencrypted PDF. |
+| `POST /api/extract-text` | Unencrypted PDF with up to 1,000 pages. Returns embedded text in a UTF-8 text file. |
+| `POST /api/ocr` | Unencrypted PDF with up to 20 pages. Recognizes English text and returns a UTF-8 text file. |
+
+Passwords cannot contain line breaks or NUL characters. Changing a PDF's
+protection can invalidate digital signatures. Results use the existing
+session-protected download URL and return `success`, `message`, `filename` and
+`downloadUrl`. Processing has a 45-second deadline (504). Output is limited to
+100 MiB for PDFs and 5 MiB for text (413). Missing executables return 503 and a
+document with no extracted or recognized text returns 422.
+
 ## Responses and downloads
 
 Edit and sign return `success`, `message`, `downloadUrl` and `filename`, without `pageCount`. Retrieve the exact returned URL with a GET request. URL-encode spaces if your client does not do so automatically. Downloads require the same session cookie, expire within the one-hour session lifetime and become unavailable after restart. Expired files are removed by best-effort startup/minute cleanup.
@@ -207,6 +230,6 @@ Invalid content, missing input, invalid pages and invalid options return 400 wit
 
 These routes perform no document processing and return 501 for otherwise accepted requests:
 
-`/api/pdf-to-word`, `/api/word-to-pdf`, `/api/pdf-to-ppt`, `/api/ppt-to-pdf`, `/api/pdf-to-excel`, `/api/excel-to-pdf`, `/api/pdf-to-image`, `/api/html-to-pdf`, `/api/unlock`, `/api/protect`, `/api/ocr`, `/api/extract-text`.
+`/api/pdf-to-word`, `/api/word-to-pdf`, `/api/pdf-to-ppt`, `/api/ppt-to-pdf`, `/api/pdf-to-excel`, `/api/excel-to-pdf`, `/api/pdf-to-image`, `/api/html-to-pdf`.
 
 The server returns 501 before parsing or saving uploads. Do not use these routes as converters.

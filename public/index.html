@@ -157,25 +157,25 @@
                         <div class="tool-icon">🔒</div>
                         <h3>Protect PDF</h3>
                         <p>Add password protection</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <span class="status available">Available</span>
                     </div>
                     <div class="tool-card" data-tool="unlock">
                         <div class="tool-icon">🔓</div>
                         <h3>Unlock PDF</h3>
                         <p>Remove password protection</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <span class="status available">Available</span>
                     </div>
                     <div class="tool-card" data-tool="ocr">
                         <div class="tool-icon">👁️</div>
                         <h3>OCR PDF</h3>
                         <p>Extract text from scanned PDFs</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <span class="status available">Available</span>
                     </div>
                     <div class="tool-card" data-tool="extract-text">
                         <div class="tool-icon">📋</div>
                         <h3>Extract Text</h3>
                         <p>Extract text content from PDF</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <span class="status available">Available</span>
                     </div>
                 </div>
             </div>
@@ -184,6 +184,38 @@
         <!-- Tool Workspace -->
         <section id="workspace" class="workspace hidden">
             <button class="back-btn" data-action="showToolGrid">← Back to Tools</button>
+
+            <div id="security-text-tool" class="tool-workspace hidden">
+                <h2 id="security-text-title"></h2>
+                <p id="security-text-description"></p>
+                <p>Files and passwords stay on this device.</p>
+                <form id="security-text-form">
+                    <fieldset id="security-text-fields">
+                        <legend class="sr-only">Document options</legend>
+                        <div class="options-grid">
+                            <div class="option-group">
+                                <label for="security-text-file">PDF file (up to 50 MiB)</label>
+                                <input id="security-text-file" name="pdf" type="file" accept=".pdf,application/pdf" required>
+                            </div>
+                            <div id="security-text-password-group" class="option-group hidden">
+                                <label for="security-text-password" id="security-text-password-label">PDF password</label>
+                                <input id="security-text-password" name="password" type="password" maxlength="1024" autocomplete="off">
+                            </div>
+                            <div id="security-text-confirm-group" class="option-group hidden">
+                                <label for="security-text-confirm">Confirm password</label>
+                                <input id="security-text-confirm" type="password" maxlength="127" autocomplete="new-password">
+                            </div>
+                            <div class="option-group">
+                                <label for="security-text-filename">Output filename (optional)</label>
+                                <input id="security-text-filename" name="outputFilename" type="text" maxlength="100">
+                            </div>
+                        </div>
+                        <button id="security-text-submit" class="convert-btn" type="submit"></button>
+                    </fieldset>
+                </form>
+                <p id="security-text-status" role="status" aria-live="polite"></p>
+                <a id="security-text-download" class="download-btn hidden"></a>
+            </div>
 
             <div id="merge-tool" class="tool-workspace hidden">
                 <h2>🔗 Merge PDFs</h2>
@@ -992,6 +1024,8 @@
     <script src="js/powerpoint.js"></script>
     <script src="js/compress.js"></script>
     <script src="js/merge.js"></script>
+    <script src="vendor/tesseract/tesseract.min.js"></script>
+    <script src="js/security-text.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

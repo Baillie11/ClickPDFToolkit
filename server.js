@@ -3,7 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createSecurity } = require('./lib/security');
 
-const placeholders = ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'html-to-pdf', 'unlock', 'protect', 'ocr', 'extract-text'];
+const placeholders = ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'html-to-pdf'];
+const pagePolicy = "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+const wasmWorkers = new Set(['/js/pdf-password-worker.js', '/vendor/tesseract/worker.min.js']);
 
 function createApp(options = {}) {
     const app = express();
@@ -39,7 +41,11 @@ function createApp(options = {}) {
     }
     app.set('secureCookies', publicOrigin?.startsWith('https://') || false);
     app.use((req, res, next) => {
-        res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" });
+        // Only the two dedicated worker scripts need permission to compile WebAssembly.
+        const scriptPolicy = wasmWorkers.has(req.path)
+            ? pagePolicy.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
+            : pagePolicy;
+        res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store', 'Cross-Origin-Resource-Policy': 'same-origin', 'Content-Security-Policy': scriptPolicy });
         if (!allowedHosts.has(req.hostname.toLowerCase())) return res.status(403).json({ error: 'Host not allowed' });
         if (req.path.startsWith('/api') || req.path.startsWith('/download')) {
             if (req.get('Sec-Fetch-Site') === 'cross-site') return res.status(403).json({ error: 'Cross-site request rejected' });
@@ -58,6 +64,7 @@ function createApp(options = {}) {
     // Return 501 before parsing or writing uploads for tools with no processing logic.
     for (const tool of placeholders) app.post(`/api/${tool}`, (req, res) => res.status(501).json({ error: 'Not implemented yet', message: `${tool} functionality coming soon` }));
     app.use('/api', security.session);
+    app.use('/api', require('./routes/securityText'));
     app.use('/api/compress', require('./routes/compress'));
     app.use('/api/rotate', require('./routes/rotate'));
     app.use('/api/reorder', require('./routes/reorder'));

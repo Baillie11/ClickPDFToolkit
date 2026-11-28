@@ -49,6 +49,10 @@ This early-stage free PDF toolkit has eight server-side workflows and browser-on
 | PDF to Word | Extract editable text into DOCX and include pages without selectable text as images | Simplified layout. Text pages export text only. |
 | PDF to PowerPoint | Create one slide image per PDF page, including scanned pages | Slide contents are images. Mixed page sizes are fitted into the first page's slide proportions. |
 | PDF to Excel | Extract selectable text into XLSX with one sheet per page | Rows and columns are inferred from text position. OCR is required for scanned tables. |
+| Protect PDF | Require a password to open a PDF using AES-256 encryption | Runs in the browser. Changing protection can invalidate digital signatures. |
+| Unlock PDF | Remove password protection using the PDF password | Runs in the browser. Changing protection can invalidate digital signatures. |
+| Extract Text | Download embedded text as UTF-8 | Runs in the browser. Up to 1,000 pages. |
+| OCR PDF | Recognize English text on scanned pages and download it as UTF-8 | Runs in the browser. Up to 20 pages. |
 
 The browser-only Word, PowerPoint, and Excel exports accept PDFs up to 25 MiB and 50 pages, with a 50 MiB output limit.
 
@@ -60,13 +64,14 @@ Representative API workflows were verified with synthetic documents locally on N
 | --- | --- |
 | The tools above | Implemented for the stated scope, with documented limitations |
 | Broader editing / signing capabilities | Partial: overlays and visual signing exist; broader editing and cryptographic signing do not |
-| Protect, unlock, OCR, extract text | UI cards and API scaffolds; processing not implemented |
 
 The API scaffold endpoints return **HTTP 501 Not Implemented**. “Coming Soon” expresses intended scope, not a delivery date. Do not upload documents to these endpoints expecting processing.
 
 ## Installation
 
 Requirements: Git, npm and a Node.js runtime compatible with the locked dependencies. Node.js **20.19+** is required; use a supported LTS release (22 or newer). Node.js 20.20.2 was used for local verification. Installation needs network access for packages and sharp's platform dependencies.
+
+The Security & Text browser tools use self-hosted assets and keep documents and passwords on the device. The optional multipart API uses [server-side processing dependencies](docs/DEPLOYMENT.md#runtime-and-storage).
 
 ```bash
 git clone https://github.com/Baillie11/clickpdfToolkit.git

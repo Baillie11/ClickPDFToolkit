@@ -103,6 +103,19 @@ Install with `npm ci`, run `npm test`, and start with `npm start`.
 No frontend build is required. Node.js 20 meets the minimum package requirement
 only at 20.19 or newer, but is now [end of life](https://nodejs.org/en/about/previous-releases).
 
+The Security & Text interface runs in the browser. Serve the vendored assets
+under `public/vendor/qpdf` and `public/vendor/tesseract` along with the existing
+PDF.js assets. The two WebAssembly worker responses allow `wasm-unsafe-eval`
+in their Content Security Policy. The main document uses the standard policy.
+
+For the optional multipart API, make the executables available on the Node.js
+process's `PATH`. Install qpdf 11.7 or later for Protect and Unlock, Poppler utilities
+(`pdfinfo`, `pdftotext`, `pdftoppm`) for text extraction and rendering, and
+Tesseract with the `eng` language data for OCR. On Debian-based hosts, install
+`qpdf poppler-utils tesseract-ocr tesseract-ocr-eng` and check `qpdf --version`.
+These endpoints process documents on the host. Browser workflows require no
+native executables.
+
 Keep the application and its `uploads/` and `output/` directories outside the
 website's public document root. Only `public/` contains public assets. Never
 expose the repository or runtime files through a static directory listing.

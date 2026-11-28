@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
         else action(/^-?\d+$/.test(arg) ? Number(arg) : arg);
     });
     initToolCards();
+    initSecurityText();
     initMergePdf();
     initSplitPdf();
     initReorderPdf();
@@ -135,6 +136,8 @@ function showTool(tool) {
     document.getElementById('powerpoint-tool').classList.add('hidden');
     document.getElementById('compress-tool').classList.add('hidden');
     document.getElementById('pdf-export-tool').classList.add('hidden');
+    document.getElementById('security-text-tool').classList.add('hidden');
+    resetSecurityText();
     
     // Hide tool grid, show workspace
     toolGrid.classList.add('hidden');
@@ -170,6 +173,8 @@ function showTool(tool) {
         pdfToImageTool.classList.remove('hidden');
     } else if (Object.hasOwn(pdfExportFormats, tool)) {
         openPdfExport(tool);
+    } else if (Object.hasOwn(securityTextTools, tool)) {
+        openSecurityText(tool);
     } else {
         comingSoonTool.classList.remove('hidden');
         
@@ -180,11 +185,7 @@ function showTool(tool) {
             'reorder': '🔄 Reorder Pages',
             'rotate': '↻ Rotate PDF',
             'word-to-pdf': '📝 Word to PDF',
-            'compress': '📦 Compress PDF',
-            'protect': '🔒 Protect PDF',
-            'unlock': '🔓 Unlock PDF',
-            'ocr': '👁️ OCR PDF',
-            'extract-text': '📋 Extract Text'
+            'compress': '📦 Compress PDF'
         };
         
         document.getElementById('coming-soon-title').textContent = titles[tool] || tool;
@@ -200,6 +201,7 @@ function showToolGrid() {
     workspace.classList.add('hidden');
     
     // Reset all forms
+    resetSecurityText();
     resetImageToPdfForm();
     resetEditPdfForm();
     resetSignPdfForm();
