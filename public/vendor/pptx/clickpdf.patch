@@ -1,0 +1,62 @@
+diff --git a/src/zip.js b/src/zip.js
+index 91e82b1..f04e44c 100644
+--- a/src/zip.js
++++ b/src/zip.js
+@@ -64 +64,4 @@ export async function readZip(input) {
+-  const files  = {};
++  const files = Object.create(null);
++  const maxExpandedBytes = 60 * 1024 * 1024;
++  let expandedBytes = 0;
++  if (cdCount > 2000) throw new Error('Too many ZIP entries');
+@@ -70,0 +74 @@ export async function readZip(input) {
++    const encrypted = view.getUint16(pos + 8, true) & 1;
+@@ -103 +107 @@ export async function readZip(input) {
+-    if (method !== 0 && method !== 8) continue; // unsupported compression
++    if (encrypted || (method !== 0 && method !== 8)) throw new Error('Unsupported ZIP entry');
+@@ -114,6 +118,3 @@ export async function readZip(input) {
+-    try {
+-      files[name] = method === 0
+-        ? compData.slice()                      // STORED
+-        : await inflateRaw(compData);           // DEFLATE
+-    } catch (e) {
+-      console.warn(`[zip.js] Failed to decompress "${name}":`, e.message);
++    const remaining = maxExpandedBytes - expandedBytes;
++    if (uncompSize > remaining || (method === 0 && compSize > remaining)) {
++      throw new Error('Presentation exceeds the expanded size limit');
+@@ -120,0 +122,4 @@ export async function readZip(input) {
++    const bytes = method === 0 ? compData.slice() : await inflateRaw(compData, remaining);
++    if (bytes.length !== uncompSize) throw new Error('Invalid ZIP entry size');
++    files[name] = bytes;
++    expandedBytes += bytes.length;
+@@ -132,8 +137,3 @@ export async function readZip(input) {
+-async function inflateRaw(compData) {
+-  const ds     = new DecompressionStream('deflate-raw');
+-  const writer = ds.writable.getWriter();
+-  const reader = ds.readable.getReader();
+-
+-  writer.write(compData);
+-  writer.close();
+-
++async function inflateRaw(compData, maxBytes) {
++  const reader = new Blob([compData]).stream()
++    .pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+@@ -146 +145,0 @@ async function inflateRaw(compData) {
+-    chunks.push(value);
+@@ -147,0 +147,5 @@ async function inflateRaw(compData) {
++    if (totalLen > maxBytes) {
++      await reader.cancel();
++      throw new Error('Presentation exceeds the expanded size limit');
++    }
++    chunks.push(value);
+diff --git a/src/render.js b/src/render.js
+index 8d0e215..f111467 100644
+--- a/src/render.js
++++ b/src/render.js
+@@ -299 +299,6 @@ export async function loadImages(files, rels) {
+-      const url = URL.createObjectURL(blob);
++      const url = await new Promise((resolve, reject) => {
++        const reader = new FileReader();
++        reader.onload = () => resolve(reader.result);
++        reader.onerror = () => reject(reader.error);
++        reader.readAsDataURL(blob);
++      });

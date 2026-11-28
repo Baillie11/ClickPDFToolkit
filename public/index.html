@@ -66,11 +66,11 @@
                         <p>Convert DOCX files with simplified formatting</p>
                         <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="ppt-to-pdf">
+                    <div class="tool-card active" data-tool="ppt-to-pdf" role="button" tabindex="0">
                         <div class="tool-icon">📊</div>
                         <h3>PowerPoint to PDF</h3>
-                        <p>Convert presentations to PDF</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <p>Convert PPTX slides to PDF</p>
+                        <span class="status available">Available</span>
                     </div>
                     <div class="tool-card" data-tool="excel-to-pdf">
                         <div class="tool-icon">📈</div>
@@ -245,6 +245,26 @@
                 </form>
                 <p id="word-error" class="error-message hidden" role="alert"></p>
                 <div id="word-result" class="result hidden" role="status"><h3>Your PDF is ready</h3><p id="word-result-message"></p><a id="word-download" class="download-btn" download>Download PDF</a></div>
+            </div>
+
+            <div id="powerpoint-tool" class="tool-workspace hidden">
+                <h2>PowerPoint to PDF</h2>
+                <p>Convert PPTX slides to PDF in your browser. Your presentation stays on your device.</p>
+                <p class="hint">Each slide becomes one PDF page with image-based text and graphics. Fonts and complex effects may look different. Animations, audio and video play only in the original presentation. Save older .ppt files as .pptx first.</p>
+                <form id="powerpoint-form">
+                    <div class="upload-area">
+                        <label for="powerpoint-input">Choose a PowerPoint presentation</label>
+                        <input id="powerpoint-input" type="file" accept=".pptx" aria-describedby="powerpoint-limits" required>
+                        <p id="powerpoint-limits" class="hint">Unencrypted PPTX files up to 20 MiB and 80 slides.</p>
+                    </div>
+                    <button id="powerpoint-convert" class="convert-btn" type="submit" disabled>Convert to PDF</button>
+                </form>
+                <p id="powerpoint-progress" role="status"></p>
+                <p id="powerpoint-error" class="error-message hidden" role="alert"></p>
+                <div id="powerpoint-result" class="result hidden">
+                    <h3>Your PDF is ready</h3>
+                    <a id="powerpoint-download" class="download-btn" download>Download PDF</a>
+                </div>
             </div>
 
             <div id="compress-tool" class="tool-workspace hidden">
@@ -854,6 +874,7 @@
     <script src="js/reorder.js"></script>
     <script src="js/rotate.js"></script>
     <script src="js/word.js"></script>
+    <script src="js/powerpoint.js"></script>
     <script src="js/compress.js"></script>
     <script src="js/merge.js"></script>
     <script src="js/app.js"></script>

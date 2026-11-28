@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReorderPdf();
     initRotatePdf();
     initWordPdf();
+    initPowerPointPdf();
     initCompressPdf();
     initImageToPdf();
     initEditPdf();
@@ -124,6 +125,7 @@ function showTool(tool) {
     document.getElementById('reorder-tool').classList.add('hidden');
     document.getElementById('rotate-tool').classList.add('hidden');
     document.getElementById('word-tool').classList.add('hidden');
+    document.getElementById('powerpoint-tool').classList.add('hidden');
     document.getElementById('compress-tool').classList.add('hidden');
     
     // Hide tool grid, show workspace
@@ -137,6 +139,8 @@ function showTool(tool) {
         document.getElementById('compress-tool').classList.remove('hidden');
     } else if (tool === 'word-to-pdf') {
         document.getElementById('word-tool').classList.remove('hidden');
+    } else if (tool === 'ppt-to-pdf') {
+        document.getElementById('powerpoint-tool').classList.remove('hidden');
     } else if (tool === 'rotate') {
         document.getElementById('rotate-tool').classList.remove('hidden');
     } else if (tool === 'reorder') {
@@ -162,7 +166,6 @@ function showTool(tool) {
             'reorder': '🔄 Reorder Pages',
             'rotate': '↻ Rotate PDF',
             'word-to-pdf': '📝 Word to PDF',
-            'ppt-to-pdf': '📊 PowerPoint to PDF',
             'excel-to-pdf': '📈 Excel to PDF',
             'html-to-pdf': '🌐 HTML to PDF',
             'pdf-to-word': '📝 PDF to Word',
@@ -197,6 +200,7 @@ function showToolGrid() {
     resetReorderPdfForm();
     resetRotatePdfForm();
     resetWordPdfForm();
+    resetPowerPointPdfForm();
     resetCompressPdfForm();
     resetPdfToImageForm();
 }
