@@ -24,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initRotatePdf();
     initWordPdf();
     initLocalConverters();
+    const pdfExport = document.getElementById('pdf-export-tool');
+    initPdfExport(pdfExport);
     initPowerPointPdf();
     initCompressPdf();
     initImageToPdf();
@@ -130,6 +132,7 @@ function showTool(tool) {
     document.getElementById('html-conversion-tool').classList.add('hidden');
     document.getElementById('powerpoint-tool').classList.add('hidden');
     document.getElementById('compress-tool').classList.add('hidden');
+    document.getElementById('pdf-export-tool').classList.add('hidden');
     
     // Hide tool grid, show workspace
     toolGrid.classList.add('hidden');
@@ -161,6 +164,8 @@ function showTool(tool) {
         initSignatureCanvas();
     } else if (tool === 'pdf-to-image') {
         pdfToImageTool.classList.remove('hidden');
+    } else if (Object.hasOwn(pdfExportFormats, tool)) {
+        openPdfExport(tool);
     } else {
         comingSoonTool.classList.remove('hidden');
         
@@ -171,9 +176,6 @@ function showTool(tool) {
             'reorder': '🔄 Reorder Pages',
             'rotate': '↻ Rotate PDF',
             'word-to-pdf': '📝 Word to PDF',
-            'pdf-to-word': '📝 PDF to Word',
-            'pdf-to-ppt': '📊 PDF to PowerPoint',
-            'pdf-to-excel': '📈 PDF to Excel',
             'compress': '📦 Compress PDF',
             'watermark': '💧 Watermark',
             'protect': '🔒 Protect PDF',
@@ -204,6 +206,7 @@ function showToolGrid() {
     resetRotatePdfForm();
     resetWordPdfForm();
     resetLocalConverters();
+    resetPdfExport();
     resetPowerPointPdfForm();
     resetCompressPdfForm();
     resetPdfToImageForm();

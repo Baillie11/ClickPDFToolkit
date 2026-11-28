@@ -11,7 +11,9 @@ Limits: 50 MiB input, 1,000 pages, up to 100 candidate images and 50 million can
 The worker re-encodes supported 8-bit DeviceRGB/DeviceGray JPEG and simple Flate image streams, and serializes object streams. It preserves original page content streams, forms and geometry; it does not rasterize entire pages or perform OCR. Masked, indexed, ICC, CMYK, predictor and other unsupported images are retained unchanged. Quality presets use JPEG quality/max-side of 85/2400, 70/1600 and 45/1000. This is not a PDF sanitizer or a guarantee of PDF/A conformance.
 
 
-## Word to PDF (browser only)
+## Office conversions (browser only)
+
+PDF to Word, PDF to PowerPoint, and PDF to Excel download DOCX, PPTX, and XLSX directly in the browser. They use vendored docx 9.16.1, PptxGenJS 4.0.1, and SheetJS respectively, with PDF.js for input. Their POST routes remain 501 scaffolds.
 
 Excel to PDF reads XLS/XLSX in the browser. HTML to PDF processes local HTML files or pasted markup in the browser. The web tools download PDFs directly. The corresponding POST endpoints remain 501 scaffolds.
 

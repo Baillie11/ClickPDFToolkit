@@ -97,23 +97,23 @@
                         <p>Convert PDF pages to images</p>
                         <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="pdf-to-word">
+                    <div class="tool-card active" data-tool="pdf-to-word" role="button" tabindex="0">
                         <div class="tool-icon">📝</div>
                         <h3>PDF to Word</h3>
-                        <p>Convert PDF to Word document</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <p>Extract editable text into DOCX</p>
+                        <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="pdf-to-ppt">
+                    <div class="tool-card active" data-tool="pdf-to-ppt" role="button" tabindex="0">
                         <div class="tool-icon">📊</div>
                         <h3>PDF to PowerPoint</h3>
-                        <p>Convert PDF to presentation</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <p>Turn each PDF page into a slide</p>
+                        <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="pdf-to-excel">
+                    <div class="tool-card active" data-tool="pdf-to-excel" role="button" tabindex="0">
                         <div class="tool-icon">📈</div>
                         <h3>PDF to Excel</h3>
-                        <p>Convert PDF to spreadsheet</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <p>Extract text and tables into XLSX</p>
+                        <span class="status available">Available</span>
                     </div>
                 </div>
             </div>
@@ -824,6 +824,27 @@
                 </div>
             </div>
 
+            <div id="pdf-export-tool" class="tool-workspace hidden">
+                <h2 id="pdf-export-title"></h2>
+                <p id="pdf-export-description"></p>
+                <form id="pdf-export-form">
+                    <fieldset class="merge-controls">
+                        <div class="options-panel">
+                            <div class="option-group">
+                                <label for="pdf-export-input">PDF file (up to 25 MiB and 50 pages)</label>
+                                <input id="pdf-export-input" type="file" name="pdf" accept=".pdf,application/pdf" required>
+                            </div>
+                            <button class="convert-btn" type="submit">Convert</button>
+                        </div>
+                    </fieldset>
+                    <p id="pdf-export-status" role="status"></p>
+                    <p id="pdf-export-error" class="error-message hidden" role="alert"></p>
+                    <div class="result hidden">
+                        <a class="download-btn" download>Download</a>
+                    </div>
+                </form>
+            </div>
+
             <!-- PDF to Image Tool -->
             <div id="pdf-to-image-tool" class="tool-workspace hidden">
                 <h2>🖼️ PDF to Image</h2>
@@ -925,6 +946,7 @@
     <script src="js/rotate.js"></script>
     <script src="js/word.js"></script>
     <script src="js/local-conversion.js"></script>
+    <script src="js/pdf-export.js"></script>
     <script src="js/powerpoint.js"></script>
     <script src="js/compress.js"></script>
     <script src="js/merge.js"></script>

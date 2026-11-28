@@ -24,7 +24,7 @@ Actual deployed application screenshot using a synthetic four-page document. **[
 - **Simple interface:** browse or drop files, choose settings and download a PDF.
 - **Approachable JavaScript:** Express routes and vanilla HTML/CSS/JavaScript.
 
-This early-stage free PDF toolkit currently has eight server-side workflows plus browser-only PDF to Image, Word to PDF, PowerPoint to PDF, Excel to PDF, and HTML to PDF tools. Use it locally or in a trusted, access-controlled environment. Read the privacy section before deployment.
+This early-stage free PDF toolkit has eight server-side workflows and browser-only conversions between PDF and Word, PowerPoint, Excel, and images, plus HTML to PDF. Use it locally or in a trusted, access-controlled environment. Read the privacy section before deployment.
 
 ## Features
 
@@ -45,6 +45,11 @@ This early-stage free PDF toolkit currently has eight server-side workflows plus
 | Edit PDF | Visual editor with a multi-page preview: click-to-place text, check/cross marks, replace existing text lines, highlight, white-out, freehand drawing, drawn or uploaded signatures and images; move/resize, undo/redo | Adds content on top of pages. White-out and text replacement only cover the original, which stays in the file (this is not redaction). No annotation objects. Standard-font encoding limits apply; unsupported characters become `?`. Up to 1 MiB of editor data per request (images are downscaled in the browser). |
 | Sign PDF | Draw a signature or upload an image, then place it on a selected page | Visual signature image only. No certificate-based digital signing or signature validation. Drawn signatures have a white background. |
 | PDF to Image | Render every page (or just the first) to PNG or JPEG at 1×–3× scale, entirely in the browser | Nothing is uploaded. Large documents depend on browser memory. `/api/pdf-to-image` remains an unimplemented scaffold; the interface does not use it. |
+| PDF to Word | Extract editable text into DOCX and include pages without selectable text as images | Simplified layout. Text pages export text only. |
+| PDF to PowerPoint | Create one slide image per PDF page, including scanned pages | Slide contents are images. Mixed page sizes are fitted into the first page's slide proportions. |
+| PDF to Excel | Extract selectable text into XLSX with one sheet per page | Rows and columns are inferred from text position. OCR is required for scanned tables. |
+
+The browser-only Word, PowerPoint, and Excel exports accept PDFs up to 25 MiB and 50 pages, with a 50 MiB output limit.
 
 Representative API workflows were verified with synthetic documents locally on Node.js 20.20.2 and on VentraIP with Node.js 24.22.2, and downloaded PDFs were parsed with pdf-lib. This does not establish compatibility with every browser, format or document.
 
@@ -55,7 +60,6 @@ Representative API workflows were verified with synthetic documents locally on N
 | The tools above | Implemented for the stated scope, with documented limitations |
 | Broader editing / signing capabilities | Partial: overlays and visual signing exist; broader editing and cryptographic signing do not |
 | Watermark | UI cards and API scaffolds; processing not implemented |
-| PDF to Word, PowerPoint or Excel | UI cards and API scaffolds; conversion not implemented |
 | Protect, unlock, OCR, extract text | UI cards and API scaffolds; processing not implemented |
 
 The API scaffold endpoints return **HTTP 501 Not Implemented**. “Coming Soon” expresses intended scope, not a delivery date. Do not upload documents to these endpoints expecting processing.
