@@ -42,6 +42,7 @@ This early-stage free PDF toolkit has eight server-side workflows and browser-on
 | Split / Extract PDF | Extract selected pages into one PDF, split into ranges, or save every page separately; preserve listed order, page sizes and rotations | 50 MiB input, 1,000 source pages, 50 output files, 100 MiB combined output. Individual downloads, no ZIP. Form fields are flattened. Bookmarks, attachments and digital signature validity are not preserved. Not secure redaction. |
 | Merge PDFs | Combine 2–50 PDFs in a chosen order; reorder/remove files, custom output name, preserve page sizes and rotations | 50 MiB per file, 100 MiB total, 1,000 pages. Encrypted or unreadable PDFs are rejected. Form fields are flattened; bookmarks, attachments and digital signature validity are not preserved. |
 | Image to PDF | One page per successfully processed image; A4, Letter, Legal, A3, A5; portrait/landscape; fit, fill, stretch; custom output name | Up to 50 files, 50 MiB per file, 100 MiB total; image dimension limits apply. PNG, JPEG, GIF, WebP, TIFF and AVIF verified. BMP is offered by the interface but rejected by server validation. Animated GIFs are not converted frame by frame. |
+| Watermark PDF | Center an image or diagonal text on every page and adjust opacity | 50 MiB per upload, 1,000 pages, 100 MiB output. Text uses Helvetica Bold with WinAnsi encoding. |
 | Edit PDF | Visual editor with a multi-page preview: click-to-place text, check/cross marks, replace existing text lines, highlight, white-out, freehand drawing, drawn or uploaded signatures and images; move/resize, undo/redo | Adds content on top of pages. White-out and text replacement only cover the original, which stays in the file (this is not redaction). No annotation objects. Standard-font encoding limits apply; unsupported characters become `?`. Up to 1 MiB of editor data per request (images are downscaled in the browser). |
 | Sign PDF | Draw a signature or upload an image, then place it on a selected page | Visual signature image only. No certificate-based digital signing or signature validation. Drawn signatures have a white background. |
 | PDF to Image | Render every page (or just the first) to PNG or JPEG at 1×–3× scale, entirely in the browser | Nothing is uploaded. Large documents depend on browser memory. `/api/pdf-to-image` remains an unimplemented scaffold; the interface does not use it. |
@@ -59,7 +60,6 @@ Representative API workflows were verified with synthetic documents locally on N
 | --- | --- |
 | The tools above | Implemented for the stated scope, with documented limitations |
 | Broader editing / signing capabilities | Partial: overlays and visual signing exist; broader editing and cryptographic signing do not |
-| Watermark | UI cards and API scaffolds; processing not implemented |
 | Protect, unlock, OCR, extract text | UI cards and API scaffolds; processing not implemented |
 
 The API scaffold endpoints return **HTTP 501 Not Implemented**. “Coming Soon” expresses intended scope, not a delivery date. Do not upload documents to these endpoints expecting processing.
@@ -160,7 +160,7 @@ Suggested priorities, with no promised release dates:
 - [x] Implement split/extract pages, range outputs and separate-page outputs.
 - [x] Implement a dedicated page reorder interface.
 - [x] Implement rotate with individual and whole-document previews.
-- [ ] Evaluate remaining conversion, compression, watermark, password and text tools before committing to their scope.
+- [ ] Evaluate remaining conversion, password and text tools before committing to their scope.
 
 ## Contributing
 

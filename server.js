@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createSecurity } = require('./lib/security');
 
-const placeholders = ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'watermark', 'html-to-pdf', 'unlock', 'protect', 'ocr', 'extract-text'];
+const placeholders = ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'html-to-pdf', 'unlock', 'protect', 'ocr', 'extract-text'];
 
 function createApp(options = {}) {
     const app = express();
@@ -66,6 +66,7 @@ function createApp(options = {}) {
     app.use('/api/image-to-pdf', require('./routes/imageToPdf'));
     app.use('/api/edit', require('./routes/edit'));
     app.use('/api/sign', require('./routes/sign'));
+    app.use('/api/watermark', require('./routes/watermark'));
     app.get('/download/:filename', security.rateLimit, security.session, security.download);
     app.use((err, req, res, next) => {
         if (res.headersSent) return next(err);

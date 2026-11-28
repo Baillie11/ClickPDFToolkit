@@ -19,6 +19,18 @@ Excel to PDF reads XLS/XLSX in the browser. HTML to PDF processes local HTML fil
 
 The Word to PDF interface converts DOCX locally with vendored Mammoth, DOMPurify, html-to-pdfmake and pdfmake. It makes no conversion API request and uploads no document. `/api/word-to-pdf` remains a 501 scaffold. Limits and formatting caveats are displayed before file selection. Dependencies are loaded from `vendor/word/`; workers under `js/` are terminated on reset, errors and timeout.
 
+## Watermark PDF
+
+`POST /api/watermark` accepts multipart `pdf` and either `text` (one line,
+up to 100 WinAnsi characters) or `watermarkImage` (PNG, JPEG, GIF, WebP,
+TIFF, AVIF, or HEIF). Optional `opacity` is an integer from 5 to 100 and
+defaults to 30. Optional `outputFilename` defaults to `watermarked-document`.
+
+All pages receive a centered watermark. Text is placed diagonally, and images
+retain their aspect ratio. Uploads are limited to 50 MiB per file, the input
+PDF to 1,000 pages, and the output to 100 MiB. The response includes
+`success`, `pageCount`, `filename`, and the session-protected `downloadUrl`.
+
 ## Rotate pages
 
 `POST /api/rotate` accepts one multipart `pdf`, `rotations` as a JSON array
@@ -195,6 +207,6 @@ Invalid content, missing input, invalid pages and invalid options return 400 wit
 
 These routes perform no document processing and return 501 for otherwise accepted requests:
 
-`/api/pdf-to-word`, `/api/word-to-pdf`, `/api/pdf-to-ppt`, `/api/ppt-to-pdf`, `/api/pdf-to-excel`, `/api/excel-to-pdf`, `/api/pdf-to-image`, `/api/watermark`, `/api/html-to-pdf`, `/api/unlock`, `/api/protect`, `/api/ocr`, `/api/extract-text`.
+`/api/pdf-to-word`, `/api/word-to-pdf`, `/api/pdf-to-ppt`, `/api/ppt-to-pdf`, `/api/pdf-to-excel`, `/api/excel-to-pdf`, `/api/pdf-to-image`, `/api/html-to-pdf`, `/api/unlock`, `/api/protect`, `/api/ocr`, `/api/extract-text`.
 
 The server returns 501 before parsing or saving uploads. Do not use these routes as converters.

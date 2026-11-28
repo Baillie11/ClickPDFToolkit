@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSplitPdf();
     initReorderPdf();
     initRotatePdf();
+    initWatermarkPdf();
     initWordPdf();
     initLocalConverters();
     const pdfExport = document.getElementById('pdf-export-tool');
@@ -127,6 +128,7 @@ function showTool(tool) {
     document.getElementById('split-tool').classList.add('hidden');
     document.getElementById('reorder-tool').classList.add('hidden');
     document.getElementById('rotate-tool').classList.add('hidden');
+    document.getElementById('watermark-tool').classList.add('hidden');
     document.getElementById('word-tool').classList.add('hidden');
     document.getElementById('excel-conversion-tool').classList.add('hidden');
     document.getElementById('html-conversion-tool').classList.add('hidden');
@@ -151,6 +153,8 @@ function showTool(tool) {
         document.getElementById('powerpoint-tool').classList.remove('hidden');
     } else if (tool === 'rotate') {
         document.getElementById('rotate-tool').classList.remove('hidden');
+    } else if (tool === 'watermark') {
+        document.getElementById('watermark-tool').classList.remove('hidden');
     } else if (tool === 'reorder') {
         document.getElementById('reorder-tool').classList.remove('hidden');
     } else if (tool === 'split') {
@@ -177,7 +181,6 @@ function showTool(tool) {
             'rotate': '↻ Rotate PDF',
             'word-to-pdf': '📝 Word to PDF',
             'compress': '📦 Compress PDF',
-            'watermark': '💧 Watermark',
             'protect': '🔒 Protect PDF',
             'unlock': '🔓 Unlock PDF',
             'ocr': '👁️ OCR PDF',
@@ -204,6 +207,7 @@ function showToolGrid() {
     resetSplitPdfForm();
     resetReorderPdfForm();
     resetRotatePdfForm();
+    resetWatermarkPdfForm();
     resetWordPdfForm();
     resetLocalConverters();
     resetPdfExport();

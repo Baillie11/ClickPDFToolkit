@@ -134,11 +134,11 @@
                         <p>Shrink PDFs for email and upload limits</p>
                         <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="watermark">
+                    <div class="tool-card active" data-tool="watermark" role="button" tabindex="0">
                         <div class="tool-icon">💧</div>
-                        <h3>Watermark</h3>
-                        <p>Add text or image watermark</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <h3>Watermark PDF</h3>
+                        <p>Add a text or image watermark</p>
+                        <span class="status available">Available</span>
                     </div>
                     <div class="tool-card active" data-tool="sign">
                         <div class="tool-icon">✍️</div>
@@ -363,6 +363,47 @@
                         <canvas id="compress-canvas" aria-label="Compressed PDF page preview"></canvas>
                     </div>
                     <p class="hint">Downloads are private to this browser session and expire within one hour.</p>
+                </div>
+            </div>
+
+            <div id="watermark-tool" class="tool-workspace hidden">
+                <h2>Watermark PDF</h2>
+                <p>Add a centered watermark to every page. Text appears diagonally.</p>
+                <form id="watermark-form">
+                    <fieldset id="watermark-controls" class="merge-controls">
+                        <legend class="sr-only">Watermark settings</legend>
+                        <div class="upload-area">
+                            <label for="watermark-pdf">Choose a PDF</label>
+                            <input id="watermark-pdf" name="pdf" type="file" accept="application/pdf,.pdf" aria-describedby="watermark-limits" required>
+                            <p id="watermark-limits" class="hint">Up to 50 MiB and 1,000 pages</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="watermark-type">Watermark type</label>
+                            <select id="watermark-type">
+                                <option value="text">Text</option>
+                                <option value="image">Image</option>
+                            </select>
+                        </div>
+                        <div id="watermark-text-group" class="form-group">
+                            <label for="watermark-text">Watermark text</label>
+                            <input id="watermark-text" name="text" type="text" maxlength="100" placeholder="CONFIDENTIAL" required>
+                        </div>
+                        <div id="watermark-image-group" class="form-group hidden">
+                            <label for="watermark-image">Watermark image</label>
+                            <input id="watermark-image" name="watermarkImage" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,.tif,.tiff,.avif,.heic,.heif" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="watermark-opacity">Opacity <span id="watermark-opacity-value">30%</span></label>
+                            <input id="watermark-opacity" name="opacity" type="range" min="5" max="100" value="30">
+                        </div>
+                        <button id="watermark-submit" class="convert-btn" type="submit">Apply watermark</button>
+                    </fieldset>
+                </form>
+                <p id="watermark-error" class="error-message hidden" role="alert"></p>
+                <div id="watermark-result" class="result hidden" role="status">
+                    <h3>Your watermarked PDF is ready</h3>
+                    <p id="watermark-message"></p>
+                    <a id="watermark-download" class="download-btn" download>Download watermarked PDF</a>
                 </div>
             </div>
 
@@ -944,6 +985,7 @@
     <script src="js/split.js"></script>
     <script src="js/reorder.js"></script>
     <script src="js/rotate.js"></script>
+    <script src="js/watermark.js"></script>
     <script src="js/word.js"></script>
     <script src="js/local-conversion.js"></script>
     <script src="js/pdf-export.js"></script>

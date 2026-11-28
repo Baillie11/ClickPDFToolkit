@@ -147,7 +147,9 @@ test('subpath hosting serves assets and all workflows with scoped, protected dow
         ['merge', {}, [['pdfs', pdf, 'one.pdf', 'application/pdf'], ['pdfs', pdf, 'two.pdf', 'application/pdf']], 4],
         ['image-to-pdf', {}, [['images', png, 'image.png', 'image/png']], 1],
         ['edit', { text: 'Subpath test' }, [file], 2],
-        ['sign', {}, [file, ['signatureImage', png, 'signature.png', 'image/png']], 2]
+        ['sign', {}, [file, ['signatureImage', png, 'signature.png', 'image/png']], 2],
+        ['watermark', { text: 'CONFIDENTIAL', opacity: '35' }, [file], 2],
+        ['watermark', {}, [file, ['watermarkImage', png, 'logo.png', 'image/png']], 2]
     ];
     for (const [tool, fields, files, pages] of cases) {
         const { response, data } = await f.post('/ClickPDF/api/' + tool, fields, files, { Cookie: '' });
@@ -163,7 +165,7 @@ test('subpath hosting serves assets and all workflows with scoped, protected dow
     }
     assert.equal((await f.post('/ClickPDF/api/merge', {}, [], { Origin: 'https://evil.example' })).response.status, 403);
     assert.equal((await f.post('/ClickPDF/api/merge', {}, [], { 'Sec-Fetch-Site': 'cross-site' })).response.status, 403);
-    assert.equal((await f.post('/ClickPDF/api/watermark')).response.status, 501);
+    assert.equal((await f.post('/ClickPDF/api/watermark')).response.status, 400);
 });
 
 test('invalid deployment prefixes fail before creating storage', () => {
@@ -240,7 +242,7 @@ test('malformed documents, fields and signatures are rejected without retained u
 test('all placeholders return 501 without persisting uploaded documents', async t => {
     const f = await fixture(t);
     const { pdf } = await inputs();
-    for (const route of ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'watermark', 'html-to-pdf', 'unlock', 'protect', 'ocr', 'extract-text']) {
+    for (const route of ['pdf-to-word', 'word-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-image', 'html-to-pdf', 'unlock', 'protect', 'ocr', 'extract-text']) {
         assert.equal((await f.post('/api/' + route, {}, [['pdf', pdf, 'sample.pdf', 'application/pdf']])).response.status, 501);
     }
     await f.uploadsEmpty();
@@ -282,7 +284,7 @@ test('file, aggregate, field and request-rate limits reject abusive requests and
     assert.equal((await f.post('/api/sign', { signatureData: 'x'.repeat(1024 * 1024 + 1) }, [])).response.status, 413);
     await f.uploadsEmpty();
     const limited = await fixture(t, { rateLimit: 1 });
-    assert.equal((await limited.post('/api/watermark')).response.status, 501);
+    assert.equal((await limited.post('/api/watermark')).response.status, 400);
     const rejected = await limited.post('/api/watermark');
     assert.equal(rejected.response.status, 429);
     assert.ok(Number(rejected.response.headers.get('retry-after')) > 0);
