@@ -110,6 +110,8 @@ main {
 }
 
 .tool-card {
+    display: flex;
+    flex-direction: column;
     background: white;
     border-radius: var(--border-radius);
     padding: 24px;
@@ -146,6 +148,11 @@ main {
     font-size: 0.85rem;
     color: var(--gray-500);
     margin-bottom: 12px;
+}
+
+.tool-card > .status {
+    align-self: center;
+    margin-top: auto;
 }
 
 .status {
