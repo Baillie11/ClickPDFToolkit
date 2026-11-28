@@ -13,6 +13,8 @@ The worker re-encodes supported 8-bit DeviceRGB/DeviceGray JPEG and simple Flate
 
 ## Word to PDF (browser only)
 
+Excel to PDF reads XLS/XLSX in the browser. HTML to PDF processes local HTML files or pasted markup in the browser. The web tools download PDFs directly. The corresponding POST endpoints remain 501 scaffolds.
+
 The Word to PDF interface converts DOCX locally with vendored Mammoth, DOMPurify, html-to-pdfmake and pdfmake. It makes no conversion API request and uploads no document. `/api/word-to-pdf` remains a 501 scaffold. Limits and formatting caveats are displayed before file selection. Dependencies are loaded from `vendor/word/`; workers under `js/` are terminated on reset, errors and timeout.
 
 ## Rotate pages

@@ -43,20 +43,23 @@ function loadWordLibraries() {
     })().catch(error => { wordLibraries = null; throw error; });
     return wordLibraries;
 }
-// Bound ZIP expansion before Mammoth reads a DOCX. No archive contents are executed.
 function validateDocxArchive(buffer) {
+    validateOfficeArchive(buffer, 'DOCX', 'word/document.xml');
+}
+// Bound the ZIP directory and declared expansion before handing the archive to a parser.
+function validateOfficeArchive(buffer, format, requiredEntry) {
     const view = new DataView(buffer);
     let end = -1;
     for (let i = view.byteLength - 22; i >= Math.max(0, view.byteLength - 65557); i--) {
         if (view.getUint32(i, true) === 0x06054b50 && i + 22 + view.getUint16(i + 20, true) === view.byteLength) { end = i; break; }
     }
-    if (end < 0 || view.getUint16(end + 4, true) || view.getUint16(end + 6, true)) throw new Error('Use a valid, unencrypted DOCX file.');
+    if (end < 0 || view.getUint16(end + 4, true) || view.getUint16(end + 6, true)) throw new Error(`Use a valid, unencrypted ${format} file.`);
     const count = view.getUint16(end + 10, true);
     if (!count || count > 2000 || view.getUint16(end + 8, true) !== count) throw new Error('This document is too complex to convert in your browser.');
     let offset = view.getUint32(end + 16, true), expanded = 0;
     const names = new Set();
     for (let i = 0; i < count; i++) {
-        if (offset + 46 > end || view.getUint32(offset, true) !== 0x02014b50 || (view.getUint16(offset + 8, true) & 1)) throw new Error('Use a valid, unencrypted DOCX file.');
+        if (offset + 46 > end || view.getUint32(offset, true) !== 0x02014b50 || (view.getUint16(offset + 8, true) & 1)) throw new Error(`Use a valid, unencrypted ${format} file.`);
         expanded += view.getUint32(offset + 24, true);
         const size = view.getUint16(offset + 28, true);
         const next = offset + 46 + size + view.getUint16(offset + 30, true) + view.getUint16(offset + 32, true);
@@ -64,7 +67,7 @@ function validateDocxArchive(buffer) {
         names.add(new TextDecoder().decode(new Uint8Array(buffer, offset + 46, size)));
         offset = next;
     }
-    if (!names.has('word/document.xml') || !names.has('[Content_Types].xml')) throw new Error('This file is not a DOCX document.');
+    if (!names.has(requiredEntry) || !names.has('[Content_Types].xml')) throw new Error(`This file is not a ${format} document.`);
 }
 function runWordWorker(data) {
     return new Promise((resolve, reject) => {
@@ -82,18 +85,31 @@ function runWordWorker(data) {
         worker.postMessage(data);
     });
 }
-function wordPdfContent(html) {
+function wordPdfContent(html, { htmlInput = false } = {}) {
     if (html.length > 8 * 1024 * 1024) throw new Error('The document content is too large for browser conversion.');
     // Strip hyperlinks, styles, scripts and all remote resources before parsing for PDF.
     const clean = DOMPurify.sanitize(html, {
         ALLOWED_TAGS: ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 's', 'sup', 'sub', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'img'],
-        ALLOWED_ATTR: ['src', 'colspan', 'rowspan'], ALLOW_DATA_ATTR: false
+        ALLOWED_ATTR: ['src', 'colspan', 'rowspan'], ALLOW_DATA_ATTR: false, ALLOW_ARIA_ATTR: false
     });
-    const fragment = new DOMParser().parseFromString(clean, 'text/html');
-    fragment.querySelectorAll('img').forEach(image => {
+    const template = document.createElement('template');
+    template.innerHTML = clean;
+    if (htmlInput) {
+        const elements = template.content.querySelectorAll('*');
+        if (elements.length > 10000) throw new Error('This HTML contains too many elements to convert.');
+        for (const cell of template.content.querySelectorAll('td, th')) {
+            for (const attribute of ['colspan', 'rowspan']) {
+                const value = cell.getAttribute(attribute);
+                if (value !== null && (!/^\d{1,2}$/.test(value) || Number(value) < 1 || Number(value) > 20)) {
+                    cell.removeAttribute(attribute);
+                }
+            }
+        }
+    }
+    template.content.querySelectorAll('img').forEach(image => {
         if (!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(image.getAttribute('src') || '')) image.remove();
     });
-    const content = htmlToPdfmake(fragment.body.innerHTML, { window, defaultStyles: { p: { margin: [0, 0, 0, 8] } } });
+    const content = htmlToPdfmake(template.innerHTML, { window, defaultStyles: { p: { margin: [0, 0, 0, 8] } } });
     function fit(node) {
         if (Array.isArray(node)) return node.forEach(fit);
         if (!node || typeof node !== 'object') return;

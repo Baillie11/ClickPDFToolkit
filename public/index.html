@@ -72,17 +72,17 @@
                         <p>Convert PPTX slides to PDF</p>
                         <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="excel-to-pdf">
+                    <div class="tool-card active" data-tool="excel-to-pdf" role="button" tabindex="0">
                         <div class="tool-icon">📈</div>
                         <h3>Excel to PDF</h3>
                         <p>Convert spreadsheets to PDF</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <span class="status available">Available</span>
                     </div>
-                    <div class="tool-card" data-tool="html-to-pdf">
+                    <div class="tool-card active" data-tool="html-to-pdf" role="button" tabindex="0">
                         <div class="tool-icon">🌐</div>
                         <h3>HTML to PDF</h3>
-                        <p>Convert web pages to PDF</p>
-                        <span class="status coming-soon">Coming Soon</span>
+                        <p>Convert HTML files or markup</p>
+                        <span class="status available">Available</span>
                     </div>
                 </div>
             </div>
@@ -220,6 +220,56 @@
                 </div>
             </div>
             
+
+            <div id="excel-conversion-tool" class="tool-workspace hidden">
+                <h2>Excel to PDF</h2>
+                <p>Your file stays in your browser.</p>
+                <p class="hint" id="excel-conversion-help">Visible worksheets are exported as readable tables using saved cell values. Wide sheets are split into groups of columns. Up to 10 MiB, 2,000 rows or 80 columns per sheet, and 30,000 cells overall.</p>
+                <form id="excel-conversion">
+                    <fieldset class="merge-controls">
+                        <legend>Conversion options</legend>
+                        <div class="form-group">
+                            <label for="excel-conversion-file">Choose an Excel workbook</label>
+                            <input id="excel-conversion-file" name="file" type="file" accept=".xls,.xlsx" aria-describedby="excel-conversion-help" required>
+                        </div>
+                        <div class="form-group"><label for="excel-conversion-size">PDF page size</label><select id="excel-conversion-size" name="size"><option value="A4">A4</option><option value="LETTER">Letter</option></select></div>
+                        <div class="form-group"><label for="excel-conversion-orientation">Orientation</label><select id="excel-conversion-orientation" name="orientation"><option value="portrait">Portrait</option><option value="landscape" selected>Landscape</option></select></div>
+                        <div class="form-group"><label for="excel-conversion-filename">Output filename (optional)</label><input id="excel-conversion-filename" name="filename" type="text" maxlength="100"></div>
+                        <button class="convert-btn" type="submit">Convert to PDF</button>
+                        <button type="reset">Clear</button>
+                    </fieldset>
+                    <p class="error-message hidden" role="alert"></p>
+                    <div class="result hidden" role="status"><h3>Your PDF is ready</h3><a class="download-btn" download>Download PDF</a></div>
+                </form>
+            </div>
+
+
+            <div id="html-conversion-tool" class="tool-workspace hidden">
+                <h2>HTML to PDF</h2>
+                <p>Your file stays in your browser.</p>
+                <p class="hint" id="html-conversion-help">Convert headings, text, lists, basic tables and embedded PNG or JPEG images. The converter uses its own layout and skips scripts, CSS and external resources. Up to 1 MiB.</p>
+                <form id="html-conversion">
+                    <fieldset class="merge-controls">
+                        <legend>Conversion options</legend>
+                        <div class="form-group">
+                            <label for="html-conversion-file">Choose an HTML file</label>
+                            <input id="html-conversion-file" name="file" type="file" accept=".html,.htm" aria-describedby="html-conversion-help">
+                        </div>
+                        <div class="form-group">
+                            <label for="html-conversion-source">Or paste HTML (the selected file takes priority)</label>
+                            <textarea id="html-conversion-source" name="source" rows="8" maxlength="1048576" spellcheck="false"></textarea>
+                        </div>
+                        <div class="form-group"><label for="html-conversion-size">PDF page size</label><select id="html-conversion-size" name="size"><option value="A4">A4</option><option value="LETTER">Letter</option></select></div>
+                        <div class="form-group"><label for="html-conversion-orientation">Orientation</label><select id="html-conversion-orientation" name="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+                        <div class="form-group"><label for="html-conversion-filename">Output filename (optional)</label><input id="html-conversion-filename" name="filename" type="text" maxlength="100"></div>
+                        <button class="convert-btn" type="submit">Convert to PDF</button>
+                        <button type="reset">Clear</button>
+                    </fieldset>
+                    <p class="error-message hidden" role="alert"></p>
+                    <div class="result hidden" role="status"><h3>Your PDF is ready</h3><a class="download-btn" download>Download PDF</a></div>
+                </form>
+            </div>
+
             <div id="word-tool" class="tool-workspace hidden">
                 <h2>Word to PDF</h2>
                 <p>Free DOCX conversion, entirely in your browser. Your document stays on your device.</p>
@@ -874,6 +924,7 @@
     <script src="js/reorder.js"></script>
     <script src="js/rotate.js"></script>
     <script src="js/word.js"></script>
+    <script src="js/local-conversion.js"></script>
     <script src="js/powerpoint.js"></script>
     <script src="js/compress.js"></script>
     <script src="js/merge.js"></script>

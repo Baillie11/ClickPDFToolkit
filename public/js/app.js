@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReorderPdf();
     initRotatePdf();
     initWordPdf();
+    initLocalConverters();
     initPowerPointPdf();
     initCompressPdf();
     initImageToPdf();
@@ -125,6 +126,8 @@ function showTool(tool) {
     document.getElementById('reorder-tool').classList.add('hidden');
     document.getElementById('rotate-tool').classList.add('hidden');
     document.getElementById('word-tool').classList.add('hidden');
+    document.getElementById('excel-conversion-tool').classList.add('hidden');
+    document.getElementById('html-conversion-tool').classList.add('hidden');
     document.getElementById('powerpoint-tool').classList.add('hidden');
     document.getElementById('compress-tool').classList.add('hidden');
     
@@ -137,6 +140,8 @@ function showTool(tool) {
         mergeTool.classList.remove('hidden');
     } else if (tool === 'compress') {
         document.getElementById('compress-tool').classList.remove('hidden');
+    } else if (tool === 'excel-to-pdf' || tool === 'html-to-pdf') {
+        document.getElementById(tool.replace('-to-pdf', '-conversion-tool')).classList.remove('hidden');
     } else if (tool === 'word-to-pdf') {
         document.getElementById('word-tool').classList.remove('hidden');
     } else if (tool === 'ppt-to-pdf') {
@@ -166,8 +171,6 @@ function showTool(tool) {
             'reorder': '🔄 Reorder Pages',
             'rotate': '↻ Rotate PDF',
             'word-to-pdf': '📝 Word to PDF',
-            'excel-to-pdf': '📈 Excel to PDF',
-            'html-to-pdf': '🌐 HTML to PDF',
             'pdf-to-word': '📝 PDF to Word',
             'pdf-to-ppt': '📊 PDF to PowerPoint',
             'pdf-to-excel': '📈 PDF to Excel',
@@ -200,6 +203,7 @@ function showToolGrid() {
     resetReorderPdfForm();
     resetRotatePdfForm();
     resetWordPdfForm();
+    resetLocalConverters();
     resetPowerPointPdfForm();
     resetCompressPdfForm();
     resetPdfToImageForm();

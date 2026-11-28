@@ -24,7 +24,7 @@ Actual deployed application screenshot using a synthetic four-page document. **[
 - **Simple interface:** browse or drop files, choose settings and download a PDF.
 - **Approachable JavaScript:** Express routes and vanilla HTML/CSS/JavaScript.
 
-This early-stage free PDF toolkit currently has eight server-side workflows plus browser-only PDF to Image, Word to PDF, and PowerPoint to PDF tools. Use it locally or in a trusted, access-controlled environment. Read the privacy section before deployment.
+This early-stage free PDF toolkit currently has eight server-side workflows plus browser-only PDF to Image, Word to PDF, PowerPoint to PDF, Excel to PDF, and HTML to PDF tools. Use it locally or in a trusted, access-controlled environment. Read the privacy section before deployment.
 
 ## Features
 
@@ -34,6 +34,8 @@ This early-stage free PDF toolkit currently has eight server-side workflows plus
 | --- | --- | --- |
 | Compress PDF | Three image-quality presets, optional 2 MB / 5 MB / custom target, size savings, page preview and direct handoff from completed server tools | 50 MiB input, 1,000 pages, 45-second deadline. Optimises supported 8-bit RGB/gray JPEG and simple Flate images; leaves masks, indexed/ICC colours and predictor encodings untouched. Existing text, forms and page geometry retained. Targets are best effort; original returned if no smaller output is found. Encrypted and digitally signed PDFs rejected. |
 | Word to PDF | Free DOCX conversion on the device; text, headings, lists, basic tables and embedded PNG/JPEG images; A4/Letter and custom filename | Simplified formatting, not Word layout fidelity. Fonts, spacing, pagination, columns, headers/footers, text boxes and complex graphics may change or be omitted. Some scripts/glyphs are unsupported. DOC/password-protected files unsupported. 10 MiB compressed, 30 MiB expanded ZIP metadata, 2,000 ZIP entries, 50 MiB PDF; 45 seconds per worker stage. Review before sharing. |
+| Excel to PDF | Converts XLS/XLSX worksheet values into PDF tables locally, with A4/Letter and portrait/landscape options | Up to 10 MiB. Exports visible sheets with simplified layout and saved formula results. |
+| HTML to PDF | Converts uploaded HTML/HTM files or pasted markup to PDF locally | Up to 1 MiB. Supports basic document elements and embedded PNG/JPEG images. |
 | PowerPoint to PDF | Converts unencrypted PPTX files on the device and preserves slide order and page dimensions | Pages are rasterized. Fonts and complex effects may differ. Animation, audio and video are omitted. Save legacy PPT files as PPTX before converting. Up to 20 MiB, 60 MiB expanded, 2,000 archive entries and 80 slides. |
 | Rotate PDF | Rotate individual pages or all pages left/right 90° or 180°, with previews and reset | 50 MiB input, 1,000 pages, 100 MiB output. Rotations are relative to existing orientation. Forms are flattened; bookmarks, attachments and digital signature validity are not preserved. |
 | Reorder Pages | Thumbnail previews, drag-and-drop, Earlier / Later and move-to-position controls, reverse and restore order; keep every page exactly once | 50 MiB input, 1,000 pages, 100 MiB output. Forms are flattened; bookmarks, attachments and digital signature validity are not preserved. |
@@ -53,11 +55,10 @@ Representative API workflows were verified with synthetic documents locally on N
 | The tools above | Implemented for the stated scope, with documented limitations |
 | Broader editing / signing capabilities | Partial: overlays and visual signing exist; broader editing and cryptographic signing do not |
 | Watermark | UI cards and API scaffolds; processing not implemented |
-| Word, PowerPoint, Excel ↔ PDF | UI cards and API scaffolds; conversion not implemented |
-| HTML to PDF | UI card and API scaffold; conversion not implemented |
+| PDF to Word, PowerPoint or Excel | UI cards and API scaffolds; conversion not implemented |
 | Protect, unlock, OCR, extract text | UI cards and API scaffolds; processing not implemented |
 
-All 13 scaffold endpoints return **HTTP 501 Not Implemented**. “Coming Soon” expresses intended scope, not a delivery date. Do not upload documents to these endpoints expecting processing.
+The API scaffold endpoints return **HTTP 501 Not Implemented**. “Coming Soon” expresses intended scope, not a delivery date. Do not upload documents to these endpoints expecting processing.
 
 ## Installation
 
