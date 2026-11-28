@@ -49,7 +49,7 @@ index 91e82b1..f04e44c 100644
 +    }
 +    chunks.push(value);
 diff --git a/src/render.js b/src/render.js
-index 8d0e215..f111467 100644
+index 8d0e215..c291735 100644
 --- a/src/render.js
 +++ b/src/render.js
 @@ -299 +299,6 @@ export async function loadImages(files, rels) {
@@ -60,3 +60,40 @@ index 8d0e215..f111467 100644
 +        reader.onerror = () => reject(reader.error);
 +        reader.readAsDataURL(blob);
 +      });
+@@ -597,0 +603 @@ export async function renderTextBody(ctx, txBody, bx, by, bw, bh, scale, themeCo
++    const defRPr = g1(pPr, 'defRPr');
+@@ -606 +611,0 @@ export async function renderTextBody(ctx, txBody, bx, by, bw, bh, scale, themeCo
+-    const defRPr = g1(pPr, 'defRPr');
+@@ -872 +877 @@ export async function renderTextBody(ctx, txBody, bx, by, bw, bh, scale, themeCo
+-        ctx.fillStyle = c ? colorToCss(c) : '#000000';
++        ctx.fillStyle = c || '#000000';
+@@ -1055,4 +1060,2 @@ export async function renderShape(ctx, spEl, rels, imageCache, themeColors, them
+-    for (const fn of fillNames) {
+-      const el = g1(spPr, fn);
+-      if (el) return el;
+-    }
++    const explicitFill = Array.from(spPr?.children ?? []).find(el => fillNames.includes(el.localName));
++    if (explicitFill) return explicitFill;
+diff --git a/src/index.js b/src/index.js
+index eddc206..a99cd42 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -26 +25,0 @@ import {
+-  collectUsedFonts, loadGoogleFontsFor,
+@@ -204,5 +203 @@ export default class PptxRenderer {
+-    // Load Google Font substitutes for MS fonts used in this slide
+-    const usedFonts = collectUsedFonts([slideDoc, layoutDoc, this.masterDoc]);
+-    await loadGoogleFontsFor(usedFonts, this.themeData);
+-
+-    // Canvas setup
++      // Canvas setup
+diff --git a/src/fonts.js b/src/fonts.js
+index 39e3131..b3e83f7 100644
+--- a/src/fonts.js
++++ b/src/fonts.js
+@@ -404,0 +405 @@ export function resolveFontFamily(name) {
++    if (isFontAvailable(name)) return name;
+@@ -407,2 +408 @@ export function resolveFontFamily(name) {
+-    // Return the mapped name (it will be loaded by loadGoogleFontsFor)
+-    return mapped.google || name;
++    return name;
